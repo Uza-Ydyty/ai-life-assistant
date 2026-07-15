@@ -1,0 +1,61 @@
+{
+  "interests": {
+    "teams": ["阿根廷", "英格兰"],
+    "artists": [],
+    "genres": ["越剧", "舞台剧"],
+    "idols": []
+  },
+  "discovered_events": [
+    {
+      "type": "sports",
+      "title": "阿根廷 vs 英格兰",
+      "time": "2026-07-16T03:00:00+08:00",
+      "venue": "线上直播",
+      "platform": "CCTV5",
+      "priority": "high",
+      "category": "online",
+      "action_taken": "reschedule_morning_tasks",
+      "next_day_schedule": "free_morning",
+      "suggestion": "已把明早任务调到下午，建议提前补觉+下单夜宵",
+      "notified": true,
+      "notification_time": "2026-07-16T08:00:00+08:00"
+    },
+    {
+      "type": "concert",
+      "title": "越剧《梁祝》巡演",
+      "time": "2026-08-20T19:30:00+08:00",
+      "venue": "杭州大剧院",
+      "platform": null,
+      "priority": "medium",
+      "category": "offline",
+      "ticket_status": "not_yet_on_sale",
+      "estimated_sale_date": "2026-07-25",
+      "action_taken": "reminder_set",
+      "suggestion": "7月25日开票，届时提醒抢票",
+      "notified": true,
+      "notification_time": "2026-07-14T10:00:00+08:00"
+    }
+  ],
+  "interest_sources": {
+    "teams": {
+      "阿根廷": "用户聊天提到'阿根廷赢了'",
+      "英格兰": "用户关注英超联赛"
+    },
+    "genres": {
+      "越剧": "用户搜索越剧演出信息",
+      "舞台剧": "用户提到'想去看舞台剧'"
+    }
+  },
+  "notification_history": [
+    {
+      "date": "2026-07-14",
+      "event": "越剧《梁祝》巡演信息发现",
+      "action": "提醒用户关注，7月25日开票时再提醒"
+    },
+    {
+      "date": "2026-07-16",
+      "event": "阿根廷 vs 英格兰赛事提醒",
+      "action": "已调排程+推荐夜宵"
+    }
+  ]
+}
