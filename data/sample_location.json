@@ -1,0 +1,12 @@
+{
+  "current_location": "library",
+  "location_source": "inferred_from_dialog",
+  "last_updated": "2026-07-14T11:30:00",
+  "frequent_locations": ["library", "dorm_north", "teaching_a"],
+  "location_history": [
+    {"time": "2026-07-14T08:00:00", "location": "dorm_north", "source": "stated"},
+    {"time": "2026-07-14T09:30:00", "location": "library", "source": "stated"},
+    {"time": "2026-07-14T12:00:00", "location": "canteen_north", "source": "inferred"},
+    {"time": "2026-07-14T14:00:00", "location": "teaching_a", "source": "inferred"}
+  ]
+}

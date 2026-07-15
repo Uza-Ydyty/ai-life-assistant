@@ -1,0 +1,190 @@
+# 校园位置地图 - 位置感知参考数据
+# 用于排程转场时间估算 + 饮食就近推荐
+
+# 建筑/地点清单
+locations:
+  - id: dorm_north
+    name: 北苑宿舍
+    type: 宿舍
+    nearby_canteen: [canteen_north, canteen_main]
+
+  - id: dorm_south
+    name: 南苑宿舍
+    type: 宿舍
+    nearby_canteen: [canteen_south, canteen_main]
+
+  - id: teaching_a
+    name: 教学楼A
+    type: 教学
+    nearby_canteen: [canteen_main, canteen_east]
+
+  - id: teaching_b
+    name: 教学楼B
+    type: 教学
+    nearby_canteen: [canteen_main, canteen_east]
+
+  - id: library
+    name: 图书馆
+    type: 学习
+    nearby_canteen: [canteen_north, canteen_main]
+
+  - id: lab_building
+    name: 实验楼
+    type: 实验
+    nearby_canteen: [canteen_east, canteen_south]
+
+  - id: gym
+    name: 体育馆
+    type: 运动
+    nearby_canteen: [canteen_south, canteen_north]
+
+  - id: gate_east
+    name: 东门
+    type: 出入口
+    nearby_canteen: [canteen_east]
+
+  - id: gate_south
+    name: 南门
+    type: 出入口
+    nearby_canteen: [canteen_south]
+
+# 食堂窗口
+canteens:
+  - id: canteen_north
+    name: 北苑食堂
+    windows: [自选, 面食, 小炒, 套餐]
+    avg_price: "8-12"
+
+  - id: canteen_south
+    name: 南苑食堂
+    windows: [自选, 砂锅, 麻辣烫, 套餐]
+    avg_price: "7-11"
+
+  - id: canteen_main
+    name: 中心食堂
+    windows: [自选, 面食, 小炒, 烤肉饭, 煲仔饭, 套餐]
+    avg_price: "8-15"
+
+  - id: canteen_east
+    name: 东苑食堂
+    windows: [自选, 米线, 黄焖鸡, 套餐]
+    avg_price: "7-10"
+
+# 步行距离矩阵（分钟）
+# 用于排程转场时间估算
+distances:
+  dorm_north:
+    teaching_a: 8
+    teaching_b: 10
+    library: 5
+    lab_building: 12
+    gym: 15
+    canteen_north: 3
+    canteen_main: 6
+    canteen_south: 15
+    canteen_east: 12
+
+  dorm_south:
+    teaching_a: 12
+    teaching_b: 10
+    library: 15
+    lab_building: 8
+    gym: 5
+    canteen_south: 3
+    canteen_main: 8
+    canteen_north: 15
+    canteen_east: 10
+
+  teaching_a:
+    teaching_b: 3
+    library: 6
+    lab_building: 8
+    gym: 12
+    canteen_main: 4
+    canteen_east: 6
+    canteen_north: 8
+    canteen_south: 12
+
+  teaching_b:
+    teaching_a: 3
+    library: 8
+    lab_building: 6
+    gym: 10
+    canteen_main: 5
+    canteen_east: 5
+    canteen_north: 10
+    canteen_south: 10
+
+  library:
+    teaching_a: 6
+    teaching_b: 8
+    lab_building: 10
+    gym: 15
+    canteen_north: 5
+    canteen_main: 6
+    canteen_south: 15
+    canteen_east: 12
+
+  lab_building:
+    teaching_a: 8
+    teaching_b: 6
+    library: 10
+    gym: 8
+    canteen_east: 5
+    canteen_south: 8
+    canteen_main: 7
+    canteen_north: 12
+
+  gym:
+    teaching_a: 12
+    teaching_b: 10
+    library: 15
+    lab_building: 8
+    canteen_south: 5
+    canteen_north: 15
+    canteen_main: 12
+    canteen_east: 10
+
+# 位置推断规则
+# AI 从用户自然语言推断当前位置
+location_inference:
+  keywords:
+    "图书馆/自习室": library
+    "宿舍/回来/回去": dorm_north
+    "教室/上课/刚下课": teaching_a
+    "实验室/做实验": lab_building
+    "体育馆/健身": gym
+    "东门/出去": gate_east
+    "南门": gate_south
+
+  context_rules:
+    - rule: "刚上完课 在教学楼"
+      trigger: ["下课了", "刚上完", "出来了"]
+      infer: teaching_a
+    - rule: "刚到/刚回 在宿舍"
+      trigger: ["到了", "回来了", "回宿舍了"]
+      infer: dorm_north
+    - rule: "在外面/校外"
+      trigger: ["在外面", "在校外", "出去了"]
+      infer: outside
+    - rule: "没说位置 用上次位置或跳过"
+      trigger: []
+      infer: last_known
+
+# 位置到推荐联动规则
+linkage_rules:
+  diet:
+    - "用户在图书馆 优先推北苑食堂 5分钟"
+    - "用户在教学楼 优先推中心食堂 4分钟"
+    - "用户在宿舍 优先推最近食堂"
+    - "用户在校外 切外卖模式 留通勤时间"
+
+  schedule:
+    - "两个任务在不同地点 中间插入步行时间"
+    - "任务地点到食堂距离大于10分钟 预留额外取餐时间"
+    - "带重物 先回宿舍放东西再办事"
+    - "连续任务跨校区 提醒中间要走X分钟"
+
+  combined:
+    - "用户说在图书馆中午吃什么 推北苑食堂 告诉走过去5分钟"
+    - "用户说刚下课 推中心食堂 下个任务如果在外面预留走路时间"
